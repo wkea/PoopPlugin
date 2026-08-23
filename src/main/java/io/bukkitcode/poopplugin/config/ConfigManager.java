@@ -13,7 +13,7 @@ public class ConfigManager {
     private FileConfiguration config;
 
     // 当前配置版本，与 config.yml 中的 version 对应
-    private static final int CONFIG_VERSION = 1;
+    private static final int CONFIG_VERSION = 2;
 
     public ConfigManager(Poopplugin plugin) {
         this.plugin = plugin;
@@ -52,7 +52,7 @@ public class ConfigManager {
 
     /** 掉落的物品类型 */
     public String getPoopMaterial() {
-        return config.getString("poop.material", "BROWN_DYE");
+        return config.getString("poop.material", "COOKED_BEEF");
     }
 
     /** 每次掉落数量 */
@@ -62,7 +62,7 @@ public class ConfigManager {
 
     /** 掉落物显示名称 */
     public String getPoopDisplayName() {
-        return color(config.getString("poop.display-name", "&6💩"));
+        return color(config.getString("poop.display-name", "&6💩&r 熟牛肉"));
     }
 
     /** 掉落物 lore */
@@ -70,6 +70,41 @@ public class ConfigManager {
         java.util.List<String> lore = config.getStringList("poop.lore");
         lore.replaceAll(this::color);
         return lore;
+    }
+
+    /** 是否带附魔特效（发光） */
+    public boolean isEnchantGlow() {
+        return config.getBoolean("poop.enchant-glow", true);
+    }
+
+    /** 效果持续时长（秒） */
+    public int getEffectDuration() {
+        return Math.max(1, config.getInt("effects.duration", 10));
+    }
+
+    /** 是否触发反胃 */
+    public boolean isNauseaEnabled() {
+        return config.getBoolean("effects.nausea", true);
+    }
+
+    /** 是否触发力量 */
+    public boolean isStrengthEnabled() {
+        return config.getBoolean("effects.strength", true);
+    }
+
+    /** 力量等级（0=1级, 1=2级） */
+    public int getStrengthAmplifier() {
+        return Math.max(0, config.getInt("effects.strength-amplifier", 0));
+    }
+
+    /** 是否触发抗性 */
+    public boolean isResistanceEnabled() {
+        return config.getBoolean("effects.resistance", true);
+    }
+
+    /** 抗性等级（0=1级, 1=2级） */
+    public int getResistanceAmplifier() {
+        return Math.max(0, config.getInt("effects.resistance-amplifier", 0));
     }
 
     /** 是否播放音效 */
@@ -95,6 +130,11 @@ public class ConfigManager {
     /** 冷却提示 */
     public String getMessageCooldown() {
         return color(config.getString("messages.cooldown", "&c你还没缓过来，再等等吧！"));
+    }
+
+    /** 吃掉💩后的提示 */
+    public String getMessageEat() {
+        return color(config.getString("messages.eat", "&a你吃掉了💩，感觉浑身充满了力量！"));
     }
 
     /** 颜色代码转换 */

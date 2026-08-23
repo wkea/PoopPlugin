@@ -1,6 +1,7 @@
 package io.bukkitcode.poopplugin;
 
 import io.bukkitcode.poopplugin.config.ConfigManager;
+import io.bukkitcode.poopplugin.listener.EatListener;
 import io.bukkitcode.poopplugin.listener.SneakListener;
 import io.bukkitcode.poopplugin.manager.PoopManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -24,6 +25,7 @@ public final class Poopplugin extends JavaPlugin {
 
         // 3. 注册监听器
         getServer().getPluginManager().registerEvents(new SneakListener(this), this);
+        getServer().getPluginManager().registerEvents(new EatListener(this), this);
 
         getLogger().info("拉💩插件已启用！蹲下 " + configManager.getSneakTime()
                 + " 秒即可拉出💩。");

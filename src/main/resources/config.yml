@@ -1,10 +1,10 @@
 # ============================================
 #  PoopPlugin 拉💩插件 配置文件
-#  蹲下超过设定时长后，自动掉落💩（棕色染料）
+#  蹲下超过设定时长后，自动掉落一坨"熟牛肉💩"
 # ============================================
 
 # 配置版本号（勿随意修改，用于检测旧配置）
-version: 1
+version: 2
 
 # 蹲下多少秒后触发掉💩（单位：秒）
 sneak-time: 10
@@ -12,17 +12,33 @@ sneak-time: 10
 # 拉完一次后，需要冷却多少秒才能再次拉💩（单位：秒）
 cooldown: 30
 
-# 掉落的💩物品
+# 掉落的💩物品（熟牛肉）
 poop:
-  # 物品类型（默认棕色染料）
-  material: BROWN_DYE
+  # 物品类型（熟牛肉）
+  material: COOKED_BEEF
   # 每次掉落的数量
   amount: 1
   # 掉落物品的显示名称（支持 & 颜色代码）
-  display-name: "&6💩"
+  display-name: "&6💩&r 熟牛肉"
   # 是否给掉落物添加 lore 描述
   lore:
     - "&7新鲜出炉的…"
+    - "&7吃了会获得特殊效果！"
+  # 是否带附魔特效（发光）
+  enchant-glow: true
+
+# 吃掉💩后触发的效果
+effects:
+  # 效果持续时长（单位：秒）
+  duration: 10
+  # 是否触发反胃
+  nausea: true
+  # 是否触发力量（等级：0=1级, 1=2级）
+  strength: true
+  strength-amplifier: 0
+  # 是否触发抗性（等级：0=1级, 1=2级）
+  resistance: true
+  resistance-amplifier: 0
 
 # 拉💩时的行为
 behavior:
@@ -39,3 +55,5 @@ messages:
   poop: "&6{player} &7拉出了一坨💩！"
   # 冷却未结束时的提示
   cooldown: "&c你还没缓过来，再等等吧！"
+  # 吃掉💩后触发的提示
+  eat: "&a你吃掉了💩，感觉浑身充满了力量！"
