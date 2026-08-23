@@ -1,0 +1,6 @@
+name: PoopPlugin
+version: '1.0.0'
+main: io.bukkitcode.poopplugin.Poopplugin
+api-version: '1.16'
+authors: ['弦月']
+description: '蹲下超过10秒自动掉落💩（棕色染料）的趣味插件'
